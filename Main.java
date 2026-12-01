@@ -1,46 +1,18 @@
-
 public class Main {
     public static void main(String[] args) {
 
-        // Constructor fara argumente
-        Pat pat1 = new Pat();
-        pat1.setId(1);
-        pat1.setProducator("IKEA");
-        pat1.setMaterial("Lemn");
-        pat1.setPret(1500);
-        pat1.setLungime(200);
-        pat1.setLatime(160);
-        pat1.setTipSaltea("Ortopedica");
+        Object[] paturi = new Object[10];
+        Object[] canapele = new Object[10];
 
-        // Constructor cu toate argumentele
-        Canapea canapea1 = new Canapea(
-            2, "Mobexpert", "Textil",
-            2500, 3, true, "Gri"
-        );
+        for (int i = 0; i < 10; i++) {
+            paturi[i] = new Pat(i+1, "Ikea", "Lemn", 1500+i*100, 200, 160, "Normala");
+            canapele[i] = new Canapea(i+11, "Ikea", "Textil", 2500+i*100, 3, true, "Gri");
+        }
 
-        // Constructori de copiere
-        Pat pat2 = new Pat(pat1);
-        Canapea canapea2 = new Canapea(canapea1);
+        for (Object p : paturi)
+            System.out.println(p);
 
-        // Afisare cu toString()
-        System.out.println("PAT:");
-        System.out.println(pat1);
-
-        System.out.println("\nCANAPEA:");
-        System.out.println(canapea1);
-
-        // Testare constructori de copiere
-        System.out.println("\nCOPIE PAT:");
-        System.out.println(pat2);
-
-        System.out.println("\nCOPIE CANAPEA:");
-        System.out.println(canapea2);
-
-        // Testare getteri si metode abstracte
-        System.out.println("\nPret pat: " + pat1.getPret());
-        System.out.println("Pret canapea: " + canapea1.getPret());
-
-        pat1.descriereUtilizare();
-        canapea1.descriereUtilizare();
+        for (Object c : canapele)
+            System.out.println(c);
     }
 }
